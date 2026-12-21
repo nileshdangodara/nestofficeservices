@@ -1,11 +1,22 @@
 
 import "./Footer.css";
 import { SERVICES } from "./servicesData.js";
+import { BLOGS_LISTING_PATH, navigateTo } from "./blogs/blogUtils.js";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 const scrollTo = (href) => (e) => {
   e.preventDefault();
+
+  if (href.startsWith("/")) {
+    navigateTo(href);
+    return;
+  }
+
+  if (window.location.pathname !== "/") {
+    navigateTo(href === "#home" ? "/" : `/${href}`);
+    return;
+  }
 
   const target = document.querySelector(href);
 
@@ -16,6 +27,8 @@ const scrollTo = (href) => (e) => {
       top: target.getBoundingClientRect().top + window.scrollY - h,
       behavior: "smooth",
     });
+  } else if (href === "#home") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 };
 
@@ -185,6 +198,7 @@ export default function Footer() {
                   ["Services", "#services"],
                   ["How It Works", "#how-it-works"],
                   ["Testimonials", "#testimonials"],
+                  ["Blogs", BLOGS_LISTING_PATH],
                 ].map(([label, href]) => (
                   <li key={href}>
                     <a

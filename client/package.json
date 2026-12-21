@@ -13,6 +13,7 @@
     "framer-motion": "^14.12.0",
     "lucide-react": "^1.71.0",
     "motion": "^14.12.0",
+    "nestofficeservices": "file:..",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

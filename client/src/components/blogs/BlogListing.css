@@ -1,0 +1,154 @@
+
+
+.blog-listing {
+  background-color: var(--bg-primary, #ffffff);
+  min-height: 70vh;
+}
+
+.blog-listing__hero {
+  background: linear-gradient(180deg, var(--bg-secondary, #fafafa) 0%, #ffffff 100%);
+  padding-top: clamp(36px, 5vw, 60px);
+  padding-bottom: clamp(28px, 4vw, 40px);
+  border-bottom: 1px solid var(--border-hairline, #e4e4e7);
+}
+
+.blog-listing__breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: var(--text-tertiary, #71717a);
+}
+
+.blog-listing__crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary, #52525b);
+  transition: color 0.16s ease;
+}
+
+a.blog-listing__crumb:hover {
+  color: var(--accent-blue, #e85122);
+}
+
+.blog-listing__crumb--current {
+  color: var(--text-primary, #09090b);
+  font-weight: 500;
+}
+
+.blog-listing__crumb-sep {
+  color: var(--text-muted, #a1a1aa);
+}
+
+.blog-listing__header {
+  max-width: 780px;
+  margin-inline: auto;
+  text-align: center;
+  padding-block: clamp(8px, 1.5vw, 16px);
+}
+
+.blog-listing__title {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 52px);
+  color: var(--text-primary, #09090b);
+}
+
+.blog-listing__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.blog-listing__chip {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+/* Grid Area */
+.blog-listing__content {
+  padding-block: clamp(36px, 5vw, 60px) clamp(56px, 8vw, 88px);
+}
+
+.blog-listing__count-row {
+  margin-bottom: 20px;
+}
+
+.blog-listing__count {
+  font-family: var(--font-mono, monospace);
+}
+
+.blog-listing__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.blog-listing__empty {
+  text-align: center;
+  padding: 48px 24px;
+  border: 1px solid var(--border-hairline, #e4e4e7);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Bottom Enquiry Strip */
+.blog-listing__cta-card {
+  margin-top: clamp(44px, 6vw, 68px);
+  padding: clamp(24px, 4vw, 38px);
+  background-color: var(--bg-secondary, #fafafa);
+  border: 1px solid var(--border-hairline, #e4e4e7);
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.blog-listing__cta-copy {
+  max-width: 62ch;
+}
+
+.blog-listing__cta-title {
+  margin-top: 6px;
+  margin-bottom: 8px;
+}
+
+.blog-listing__cta-desc {
+  color: var(--text-secondary, #52525b);
+}
+
+.blog-listing__cta-btn {
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .blog-listing__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .blog-listing__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .blog-listing__cta-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .blog-listing__cta-btn {
+    width: 100%;
+  }
+}

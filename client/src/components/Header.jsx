@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from "react";
+import { BLOGS_LISTING_PATH, navigateTo } from "./blogs/blogUtils.js";
 import "./Header.css";
 
 const NAV_LINKS = [
@@ -8,7 +9,7 @@ const NAV_LINKS = [
   { label: "Services", href: "#services" },
   { label: "How It Works", href: "#how-it-works" },
   { label: "Testimonials", href: "#testimonials" },
-  { label: "Contact", href: "#contact" },
+  { label: "Blogs", href: BLOGS_LISTING_PATH },
 ];
 
 export default function Header() {
@@ -45,10 +46,23 @@ export default function Header() {
     document.head.appendChild(script);
   }, []);
 
-  // Navigation Click Handler
+  // Navigation Click Handler (supports both homepage sections and blog routes)
   const handleNavClick = (e, href) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
     e.preventDefault();
     setMenuOpen(false);
+
+    if (href.startsWith("/")) {
+      navigateTo(href);
+      return;
+    }
+
+    if (window.location.pathname !== "/") {
+      navigateTo(href === "#home" ? "/" : `/${href}`);
+      return;
+    }
 
     const target = document.querySelector(href);
 
@@ -65,6 +79,8 @@ export default function Header() {
         top,
         behavior: "smooth",
       });
+    } else if (href === "#home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 

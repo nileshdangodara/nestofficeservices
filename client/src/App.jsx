@@ -1,4 +1,5 @@
 
+import { useEffect, useState } from "react";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
@@ -8,6 +9,17 @@ import Testimonials from "./components/Testimonials.jsx";
 import ContactForm from "./components/ContactForm.jsx";
 import Footer from "./components/Footer.jsx";
 import WhatsAppButton from "./components/WhatsAppButton.jsx";
+import BlogSection from "./components/blogs/BlogSection.jsx";
+import BlogListing from "./components/blogs/BlogListing.jsx";
+import BlogDetails from "./components/blogs/BlogDetails.jsx";
+import BlogNotFound from "./components/blogs/BlogNotFound.jsx";
+import {
+  DEFAULT_SEO,
+  parseRoute,
+  scrollToHash,
+  setJsonLd,
+  updatePageSEO,
+} from "./components/blogs/blogUtils.js";
 
 const websiteSchema = {
   "@context": "https://schema.org",
@@ -167,6 +179,49 @@ const websiteSchema = {
 };
 
 export default function App() {
+  const [route, setRoute] = useState(() =>
+    typeof window !== "undefined"
+      ? parseRoute(window.location.pathname)
+      : { view: "home", slug: null }
+  );
+
+  useEffect(() => {
+    const syncRoute = (e) => {
+      const nextRoute = parseRoute(window.location.pathname);
+      setRoute(nextRoute);
+
+      const hash = e?.detail?.hash
+        ? `#${e.detail.hash}`
+        : window.location.hash;
+
+      if (hash) {
+        window.setTimeout(() => scrollToHash(hash), 40);
+      } else if (e?.type === "nest:navigate") {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+    };
+
+    window.addEventListener("popstate", syncRoute);
+    window.addEventListener("nest:navigate", syncRoute);
+
+    // Handle initial hash on direct load (e.g., /#contact)
+    if (window.location.hash) {
+      window.setTimeout(() => scrollToHash(window.location.hash), 80);
+    }
+
+    return () => {
+      window.removeEventListener("popstate", syncRoute);
+      window.removeEventListener("nest:navigate", syncRoute);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (route.view === "home") {
+      updatePageSEO(DEFAULT_SEO);
+      setJsonLd("blog-page-schema", null);
+    }
+  }, [route.view]);
+
   return (
     <>
       <script
@@ -189,12 +244,36 @@ export default function App() {
       <Header />
 
       <main id="main-content">
-        <Hero />
-        <About />
-        <Services />
-        <HowItWorks />
-        <Testimonials />
-        <ContactForm />
+       {route.view === "home" && (
+  <>
+    <Hero />
+    <About />
+    <Services />
+    <HowItWorks />
+    <Testimonials />
+
+    {/* 
+      HOMEPAGE BLOG SECTION - CURRENTLY DISABLED
+
+      <BlogSection />
+
+      NOTE:
+      BlogSection is intentionally not displayed on the homepage.
+      Keep the homepage clean without the blog grid.
+      The complete blog grid should only appear on the separate /blog/ page.
+
+      To enable homepage blogs in the future, uncomment <BlogSection />.
+    */}
+
+    <ContactForm />
+  </>
+)}
+
+        {route.view === "listing" && <BlogListing />}
+
+        {route.view === "detail" && <BlogDetails slug={route.slug} />}
+
+        {route.view === "not-found" && <BlogNotFound slug={route.slug} />}
       </main>
 
       <Footer />

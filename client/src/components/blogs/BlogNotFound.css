@@ -1,0 +1,64 @@
+
+
+.blog-notfound {
+  background-color: var(--bg-secondary, #fafafa);
+  padding-block: clamp(72px, 12vw, 132px);
+  border-bottom: 1px solid var(--border-hairline, #e4e4e7);
+}
+
+.blog-notfound__card {
+  max-width: 620px;
+  margin-inline: auto;
+  text-align: center;
+  background-color: var(--bg-primary, #ffffff);
+  border: 1px solid var(--border-hairline, #e4e4e7);
+  border-radius: 24px;
+  padding: clamp(32px, 5vw, 52px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 8px 30px -8px rgba(15, 23, 42, 0.06);
+}
+
+.blog-notfound__icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--accent-blue-light, #fff3ef);
+  border: 1px solid var(--accent-blue-border, #fbd0c2);
+  color: var(--accent-blue, #e85122);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.blog-notfound__title {
+  color: var(--text-primary, #09090b);
+}
+
+.blog-notfound__desc {
+  color: var(--text-secondary, #52525b);
+  max-width: 48ch;
+  margin-bottom: 8px;
+}
+
+.blog-notfound__slug {
+  font-family: var(--font-mono, monospace);
+  font-size: 12.5px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background-color: var(--bg-muted, #f4f4f5);
+  color: var(--text-primary, #09090b);
+  word-break: break-all;
+}
+
+.blog-notfound__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
