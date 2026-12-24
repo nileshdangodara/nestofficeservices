@@ -81,13 +81,17 @@ export default function Hero() {
         <div className="hero-col-left">
           <div className="hero-copy-block">
             <h1 className="hero-main-heading">
-              Complete Office Setup Services in Andheri for Professional Workspaces
+              Looking for Complete Office Setup &amp; Maintenance Services in Andheri?
             </h1>
 
             <p className="hero-description">
-              From scouting prime commercial locations to bespoke customise interior fit-outs,
-              smart IT setups, seamless relocation, and ongoing facility management —
-              we handle the entire journey so you can simply step in and call it your own.
+              Need help setting up a new office, renovating your existing workspace, or managing
+              everyday repairs? NestOffice Services is your one-stop solution for all office and
+              commercial workspace needs. From finding the right commercial property and
+              customised interior fit-outs to electrical, HVAC, plumbing, IT, and ongoing
+              maintenance, we bring everything together under one roof. Just one call away for
+              your commercial office requirements, we make setting up and maintaining your
+              workspace simpler.
             </p>
 
             {/* Connected Figure-8 Pill CTA Button */}

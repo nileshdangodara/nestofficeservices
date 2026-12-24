@@ -6,6 +6,7 @@ import About from "./components/About.jsx";
 import Services from "./components/Services.jsx";
 import HowItWorks from "./components/HowItWorks.jsx";
 import Testimonials from "./components/Testimonials.jsx";
+import FAQ from "./components/FAQ.jsx";
 import ContactForm from "./components/ContactForm.jsx";
 import Footer from "./components/Footer.jsx";
 import WhatsAppButton from "./components/WhatsAppButton.jsx";
@@ -251,6 +252,7 @@ export default function App() {
     <Services />
     <HowItWorks />
     <Testimonials />
+    <FAQ />
 
     {/* 
       HOMEPAGE BLOG SECTION - CURRENTLY DISABLED

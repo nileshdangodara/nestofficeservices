@@ -3,30 +3,39 @@ import "./FAQ.css";
 
 const FAQS = [
   {
-    q: "What types of properties do you serve?",
-    a: "We focus on corporate offices and commercial workspaces. Please submit an enquiry with your property details so our team can confirm coverage for your location and facility type.",
+    q: "What office setup services does NestOffice Services provide in Andheri?",
+    a: "We provide end-to-end workplace solutions, including commercial property search and leasing, office interior design, fit-outs, furniture, IT infrastructure, electrical installations, HVAC, and other essential office setup requirements.",
   },
   {
-    q: "Which maintenance services are available?",
-    a: "We offer six service categories: Cleaning Services, Electrical Services, Plumbing Services, AC & HVAC Services, Civil & Carpentry Services (including all types of furniture and fixture work), and Pest Control.",
+    q: "Do you provide office renovation and maintenance services?",
+    a: "Yes. We assist businesses with civil and interior repairs, electrical maintenance, AC servicing, plumbing, IT and networking support, furniture repairs, and other workplace maintenance requirements. Our Office Repair and Maintenance Services in Andheri help businesses keep their workspaces functional.",
   },
   {
-    q: "How does the quotation process work?",
-    a: "Once you submit an enquiry through our contact form, our team reviews your requirements, contacts you for a requirement discussion, and arranges a site assessment where applicable before sharing a quotation.",
+    q: "Can I get all my office requirements handled through one service provider?",
+    a: "Yes. NestOffice Services offers a one-stop solution for office setup, renovation, interior fit-outs, and maintenance. Instead of coordinating with multiple vendors, you can reach out to one team for your different commercial office requirements.",
   },
   {
-    q: "How is maintenance work scheduled?",
-    a: "After you review and approve the scope and quotation, we coordinate with your facility representative to schedule the service at an agreed time that suits your workplace operations.",
+    q: "Do you provide electrical and AC maintenance for commercial offices?",
+    a: "Yes. We support commercial workplaces with electrical installations, system upgrades, and preventive servicing through our Office Electrical Maintenance Services in Andheri. We also assist with air conditioning servicing, repairs, and cooling system requirements through our Office AC Maintenance Services in Andheri.",
   },
   {
-    q: "Can we request multiple maintenance services together?",
-    a: "Yes. You can select the primary service category in the contact form and describe any additional maintenance needs in the message field so we can coordinate them together.",
-  },
-  {
-    q: "How are payment terms and ongoing maintenance support arranged?",
-    a: "Payment terms and ongoing maintenance arrangements depend on the specific scope of work required. These details are discussed and confirmed directly during the quotation stage.",
+    q: "Do you provide customised office interior design and fit-out solutions?",
+    a: "Yes. We help businesses plan and develop workspaces through customised layouts, 3D designs, modular workstations, interior execution, and fit-out solutions. Our Office Interior Fit-Out Services in Andheri are designed around your workspace requirements, business operations, and available space.",
   },
 ];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
 
 export default function FAQ() {
   const [openIdx, setOpenIdx] = useState(0);
@@ -35,16 +44,22 @@ export default function FAQ() {
 
   return (
     <section id="faq" className="faq-section section" aria-labelledby="faq-heading">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema),
+        }}
+      />
       <div className="container faq-container">
         <div className="faq-header">
           <div className="section-eyebrow-wrap">
-            <span className="section-eyebrow">FAQs</span>
+            <span className="section-eyebrow">Common Queries</span>
           </div>
           <h2 id="faq-heading" className="type-headline faq-title">
-            Frequently asked questions
+            Frequently Asked Questions
           </h2>
           <p className="type-body faq-sub">
-            Common pre-enquiry questions regarding service categories, quotations, and scheduling.
+            Find answers to common questions about our office setup, renovation, interior fit-out, and maintenance services in Andheri.
           </p>
         </div>
 
@@ -63,7 +78,7 @@ export default function FAQ() {
                     aria-controls={id}
                     id={`faq-btn-${i}`}
                   >
-                    <span>{item.q}</span>
+                    <span className="faq-question__text">{item.q}</span>
                     <span className="faq-icon" aria-hidden="true">
                       {isOpen ? "−" : "+"}
                     </span>
@@ -71,12 +86,14 @@ export default function FAQ() {
                 </dt>
                 <dd
                   id={id}
-                  className="faq-answer"
+                  className={`faq-answer ${isOpen ? "faq-answer--open" : ""}`}
                   role="region"
                   aria-labelledby={`faq-btn-${i}`}
-                  hidden={!isOpen}
+                  aria-hidden={!isOpen}
                 >
-                  <p className="type-body">{item.a}</p>
+                  <div className="faq-answer__inner">
+                    <p className="type-body">{item.a}</p>
+                  </div>
                 </dd>
               </div>
             );

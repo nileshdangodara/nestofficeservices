@@ -5,7 +5,7 @@ const STEPS = [
   {
     step: "01",
     title: "Submit an Enquiry",
-    desc: "Share your workplace details and maintenance needs through our online enquiry form or direct call desk.",
+    desc: "Share your office setup, renovation or maintenance requirements, preferred location and project details through our online enquiry form or direct contact.",
     image:
       "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80",
     icon: (
@@ -18,7 +18,7 @@ const STEPS = [
   {
     step: "02",
     title: "Site Inspection",
-    desc: "Our experienced facility engineers visit your premises to assess scope, equipment status, and maintenance priorities.",
+    desc: "Our experienced team visits your premises to understand the scope of work, assess existing infrastructure and identify your setup or maintenance priorities.",
     image:
       "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80",
     icon: (
@@ -31,7 +31,7 @@ const STEPS = [
   {
     step: "03",
     title: "Custom Quotation",
-    desc: "Receive an itemized, transparent quotation with customized SLAs, scheduled milestones, and competitive corporate rates.",
+    desc: "Receive a clear, itemised quotation outlining the proposed work, customised requirements, expected milestones, and applicable service terms.",
     image:
       "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
     icon: (
@@ -45,7 +45,7 @@ const STEPS = [
   {
     step: "04",
     title: "Scheduled Execution",
-    desc: "Our certified technicians execute HVAC, cleaning, or carpentry work smoothly around your operational hours.",
+    desc: "Our service teams coordinate the required fit-out, electrical, HVAC, plumbing, IT or repair work around your business operations wherever feasible.",
     image:
       "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80",
     icon: (
@@ -58,7 +58,7 @@ const STEPS = [
   {
     step: "05",
     title: "Completion & Handover",
-    desc: "Work sign-off is verified on-site with your facility manager, backed by ongoing quality audits and feedback.",
+    desc: "Review the completed work with our team, verify the agreed scope and share your feedback. We remain available for further office setup and maintenance requirements.",
     image:
       "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
     icon: (
@@ -90,11 +90,11 @@ export default function HowItWorks() {
           </div>
 
           <h2 id="hiw-title" className="hiw-heading">
-            From Location Search to Move-In - Simplified
+            From Location Search to Move-In – Simplified
           </h2>
 
           <p className="hiw-subtitle">
-            Our end-to-end process guides you from commercial property discovery and Customise interior fit-outs to moving in and calling your workspace your own.
+            Our streamlined process takes you from commercial property discovery and customised interior fit-outs to office relocation and ongoing upkeep. Whether you need Office Renovation Services in Andheri or Office Maintenance Services in Andheri, we make coordinating your workplace requirements simpler.
           </p>
         </div>
 

@@ -457,10 +457,10 @@ export default function Services() {
               <span className="section-eyebrow">Customise Solutions</span>
             </div>
             <h2 id="services-title" className="type-headline services-title">
-              End-to-End Workspace Solutions
+              One-Stop Solutions for All Your Office Requirements
             </h2>
             <p className="type-body section-sub">
-              From discovering prime office locations to bespoke fit-outs, corporate move-in, and ongoing facility management — explore our complete Customise services.
+              From discovering suitable office locations to customised fit-outs, corporate relocation, repairs, and ongoing upkeep, explore our complete range of workplace solutions. Whether you need Office Setup Services in Andheri or Office Maintenance Services in Andheri, our team helps coordinate your requirements under one roof.
             </p>
           </div>
 
@@ -709,6 +709,12 @@ export default function Services() {
                       <p className="modal-card-expanded__desc">
                         {activeService.description}
                       </p>
+
+                      {activeService.extendedDescription && (
+                        <p className="modal-card-expanded__desc modal-card-expanded__desc--extra">
+                          {activeService.extendedDescription}
+                        </p>
+                      )}
 
                       <div className="modal-card-expanded__features-box">
                         <span className="modal-card-expanded__features-label">

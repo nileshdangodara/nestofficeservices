@@ -55,16 +55,17 @@ export default function About() {
             <span className="about-badge-pill">About Nest Office Services</span>
 
             <h2 id="about-title" className="about-heading">
-              Complete Office Space Solution
+              Your Complete Office Setup &amp; Maintenance Partner
             </h2>
 
             <p className="about-paragraph">
-              Setting up a corporate workplace shouldn't mean juggling real estate brokers,
-              interior designers, and moving teams. Nest Office Services provides a
-              unified,Customise ecosystem: we locate prime commercial properties, deliver
-              bespoke architectural fit-outs, IT systems, manage physical
-              move-ins, and provide 24/7 facility care. You step into a ready-to-run office
-              you are proud to call your own.
+              Setting up or maintaining a corporate workplace shouldn't mean coordinating with
+              multiple vendors, contractors, and service providers. NestOffice Services brings
+              your office requirements together through one reliable point of contact. From
+              property search and leasing to interior fit-outs, IT infrastructure, renovation, and
+              ongoing maintenance, we provide customised solutions to help businesses create
+              and maintain functional workspaces. As an Office Setup Company in Andheri, we
+              simplify the entire process so you can focus on running your business.
             </p>
           </div>
 

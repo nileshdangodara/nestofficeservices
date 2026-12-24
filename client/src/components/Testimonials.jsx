@@ -86,7 +86,7 @@ export default function Testimonials() {
             Trusted by Businesses Making Their Office Their Own
           </h2>
           <p className="testimonials-flow-sub">
-            Real stories from corporate leaders who transformed empty commercial properties into thriving, move-in-ready headquarters with NestOffice.
+            Discover how businesses have transformed commercial spaces into functional, professional work environments with NestOffice Services. From initial office planning and customised interiors to renovation and ongoing upkeep, we support businesses at every stage of their workplace journey.
           </p>
         </div>
       </div>
