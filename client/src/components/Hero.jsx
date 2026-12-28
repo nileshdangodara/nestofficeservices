@@ -96,17 +96,20 @@ export default function Hero() {
 
             {/* Connected Figure-8 Pill CTA Button */}
             <div className="hero-cta-row">
-              <button
-                type="button"
+              <a
+                href="/#contact"
                 className="hero-connected-btn"
-                onClick={() => handleScrollTo("#contact")}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleScrollTo("#contact");
+                }}
               >
                 <span className="hero-connected-btn__pill">Start Your Office Search</span>
                 <span className="hero-connected-btn__bridge" aria-hidden="true" />
                 <span className="hero-connected-btn__circle" aria-hidden="true">
                   ↗
                 </span>
-              </button>
+              </a>
             </div>
           </div>
 
@@ -160,14 +163,17 @@ export default function Hero() {
               <br />
               Under One Roof
             </h2>
-            <button
-              type="button"
+            <a
+              href="/#services"
               className="hero-bento-arrow"
-              onClick={() => handleScrollTo("#services")}
+              onClick={(e) => {
+                e.preventDefault();
+                handleScrollTo("#services");
+              }}
               aria-label="Explore all services"
             >
               ↗
-            </button>
+            </a>
           </div>
 
           {/* Top Large Bento Image */}

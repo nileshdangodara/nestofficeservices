@@ -18,15 +18,206 @@ export const DEFAULT_SEO = {
 };
 
 
+const SHORT_MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
 export function formatBlogDate(dateStr) {
   if (!dateStr) return "";
-  const parsed = new Date(`${dateStr}T00:00:00`);
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr).trim());
+  if (match) {
+    const year = Number(match[1]);
+    const month = Number(match[2]) - 1;
+    const day = Number(match[3]);
+    if (month >= 0 && month < 12 && day >= 1 && day <= 31) {
+      return `${day} ${SHORT_MONTHS[month]} ${year}`;
+    }
+  }
+  const parsed = new Date(`${dateStr}T00:00:00Z`);
   if (Number.isNaN(parsed.getTime())) return dateStr;
-  return parsed.toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
+  return `${parsed.getUTCDate()} ${SHORT_MONTHS[parsed.getUTCMonth()]} ${parsed.getUTCFullYear()}`;
+}
+
+export function getBlogListingSEO(firstBlogImage) {
+  const ogImage = firstBlogImage
+    ? firstBlogImage.startsWith("http")
+      ? firstBlogImage
+      : `${SITE_URL}${firstBlogImage}`
+    : `${SITE_URL}/logo.png`;
+
+  return {
+    title: "Our Blogs | NestOffice Services",
+    description:
+      "Explore office setup and maintenance articles from NestOffice Services for businesses in Andheri and Mumbai.",
+    keywords: DEFAULT_SEO.keywords,
+    canonical: `${SITE_URL}${BLOGS_LISTING_PATH}`,
+    ogType: "website",
+    ogImage,
+    robots: "index, follow",
+  };
+}
+
+export function getBlogListingJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE_URL}${BLOGS_LISTING_PATH}#webpage`,
+        url: `${SITE_URL}${BLOGS_LISTING_PATH}`,
+        name: "Our Blogs | NestOffice Services",
+        description:
+          "Explore office setup and maintenance articles from NestOffice Services for businesses in Andheri and Mumbai.",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        inLanguage: "en-IN",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${SITE_URL}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blogs",
+            item: `${SITE_URL}${BLOGS_LISTING_PATH}`,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+export function getBlogDetailSEO(blog) {
+  const canonicalUrl = `${SITE_URL}${BLOGS_BASE_PATH}/${blog.slug}/`;
+  const absoluteImage = blog.featuredImage.startsWith("http")
+    ? blog.featuredImage
+    : `${SITE_URL}${blog.featuredImage}`;
+
+  const keywordsList = [blog.focusKeyword, ...(blog.tags || [])]
+    .filter(Boolean)
+    .join(", ");
+
+  return {
+    title: blog.metaTitle || `${blog.title} | Nest Office Services`,
+    description: blog.metaDescription || blog.excerpt,
+    keywords: keywordsList || undefined,
+    canonical: canonicalUrl,
+    ogType: "article",
+    ogImage: absoluteImage,
+    robots: "index, follow",
+  };
+}
+
+export function getBlogDetailJsonLd(blog) {
+  const canonicalUrl = `${SITE_URL}${BLOGS_BASE_PATH}/${blog.slug}/`;
+  const absoluteImage = blog.featuredImage.startsWith("http")
+    ? blog.featuredImage
+    : `${SITE_URL}${blog.featuredImage}`;
+  const keywordsList = [blog.focusKeyword, ...(blog.tags || [])]
+    .filter(Boolean)
+    .join(", ");
+
+  const graph = [
+    {
+      "@type": "Article",
+      "@id": `${canonicalUrl}#article`,
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": canonicalUrl,
+      },
+      headline: blog.title,
+      description: blog.metaDescription || blog.excerpt,
+      image: [absoluteImage],
+      ...(blog.date ? { datePublished: blog.date, dateModified: blog.date } : {}),
+      articleSection: blog.category,
+      ...(keywordsList ? { keywords: keywordsList } : {}),
+      author: {
+        "@type": "Organization",
+        name: blog.author || "Nest Office Services",
+        url: `${SITE_URL}/`,
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "Nest Office Services",
+        url: `${SITE_URL}/`,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/logo.png`,
+        },
+      },
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${SITE_URL}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Blogs",
+          item: `${SITE_URL}${BLOGS_LISTING_PATH}`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: blog.title,
+          item: canonicalUrl,
+        },
+      ],
+    },
+  ];
+
+  if (Array.isArray(blog.faqs) && blog.faqs.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: blog.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": graph,
+  };
+}
+
+export function getBlogNotFoundSEO() {
+  return {
+    title: "Article Not Found | NestOffice Services",
+    description:
+      "The requested blog article could not be found. Browse all office setup and maintenance guides from NestOffice Services.",
+    canonical: `${SITE_URL}${BLOGS_LISTING_PATH}`,
+    ogType: "website",
+    ogImage: `${SITE_URL}/logo.png`,
+    robots: "noindex, follow",
+  };
 }
 
 

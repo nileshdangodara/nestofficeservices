@@ -70,17 +70,20 @@ export default function About() {
           </div>
 
           <div className="about-cta-wrap">
-            <button
-              type="button"
+            <a
+              href="/#services"
               className="about-connected-btn"
-              onClick={() => handleScrollTo("#services")}
+              onClick={(e) => {
+                e.preventDefault();
+                handleScrollTo("#services");
+              }}
             >
               <span className="about-connected-btn__pill">Explore Services</span>
               <span className="about-connected-btn__bridge" aria-hidden="true" />
               <span className="about-connected-btn__circle" aria-hidden="true">
                 ↗
               </span>
-            </button>
+            </a>
           </div>
         </div>
 

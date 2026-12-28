@@ -14,10 +14,11 @@ import BlogCard from "./BlogCard.jsx";
 import BlogEnquiryForm from "./BlogEnquiryForm.jsx";
 import BlogNotFound from "./BlogNotFound.jsx";
 import {
-  BLOGS_BASE_PATH,
   BLOGS_LISTING_PATH,
   SITE_URL,
   formatBlogDate,
+  getBlogDetailJsonLd,
+  getBlogDetailSEO,
   navigateTo,
   setJsonLd,
   updatePageSEO,
@@ -215,98 +216,8 @@ export default function BlogDetails({ slug }) {
   useEffect(() => {
     if (!blog) return;
 
-    const canonicalUrl = `${SITE_URL}${BLOGS_BASE_PATH}/${blog.slug}/`;
-    const absoluteImage = blog.featuredImage.startsWith("http")
-      ? blog.featuredImage
-      : `${SITE_URL}${blog.featuredImage}`;
-
-    const keywordsList = [blog.focusKeyword, ...(blog.tags || [])]
-      .filter(Boolean)
-      .join(", ");
-
-    updatePageSEO({
-      title: blog.metaTitle || `${blog.title} | Nest Office Services`,
-      description: blog.metaDescription || blog.excerpt,
-      keywords: keywordsList || undefined,
-      canonical: canonicalUrl,
-      ogType: "article",
-      ogImage: absoluteImage,
-      robots: "index, follow",
-    });
-
-    const graph = [
-      {
-        "@type": "Article",
-        "@id": `${canonicalUrl}#article`,
-        mainEntityOfPage: {
-          "@type": "WebPage",
-          "@id": canonicalUrl,
-        },
-        headline: blog.title,
-        description: blog.metaDescription || blog.excerpt,
-        image: [absoluteImage],
-        ...(blog.date ? { datePublished: blog.date, dateModified: blog.date } : {}),
-        articleSection: blog.category,
-        ...(keywordsList ? { keywords: keywordsList } : {}),
-        author: {
-          "@type": "Organization",
-          name: blog.author || "Nest Office Services",
-          url: `${SITE_URL}/`,
-        },
-        publisher: {
-          "@type": "Organization",
-          name: "Nest Office Services",
-          url: `${SITE_URL}/`,
-          logo: {
-            "@type": "ImageObject",
-            url: `${SITE_URL}/logo.png`,
-          },
-        },
-        inLanguage: "en-IN",
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${SITE_URL}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Blogs",
-            item: `${SITE_URL}${BLOGS_LISTING_PATH}`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: blog.title,
-            item: canonicalUrl,
-          },
-        ],
-      },
-    ];
-
-    if (Array.isArray(blog.faqs) && blog.faqs.length > 0) {
-      graph.push({
-        "@type": "FAQPage",
-        mainEntity: blog.faqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
-      });
-    }
-
-    setJsonLd("blog-page-schema", {
-      "@context": "https://schema.org",
-      "@graph": graph,
-    });
+    updatePageSEO(getBlogDetailSEO(blog));
+    setJsonLd("blog-page-schema", getBlogDetailJsonLd(blog));
 
     return () => {
       setJsonLd("blog-page-schema", null);
@@ -442,6 +353,19 @@ export default function BlogDetails({ slug }) {
                     </ol>
                   </nav>
                 )}
+                <noscript>
+                  <nav aria-label="Article table of contents" className="blog-detail__toc-list-wrap">
+                    <ol className="blog-detail__toc-list">
+                      {tocItems.map((item) => (
+                        <li key={item.id}>
+                          <a href={`#${item.id}`} className="blog-detail__toc-link">
+                            {item.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </nav>
+                </noscript>
               </div>
             )}
 

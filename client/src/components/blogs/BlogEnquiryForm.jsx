@@ -330,6 +330,20 @@ export default function BlogEnquiryForm({ defaultService = "hvac" }) {
       >
         {status === "loading" ? "Submitting..." : "Submit Form"}
       </button>
+
+      <noscript>
+        <p className="blog-enquiry-helper" style={{ marginTop: "10px", fontSize: "13px", lineHeight: 1.5 }}>
+          JavaScript is disabled. Reach us directly at{" "}
+          <a href="mailto:support@nestofficeservices.com" style={{ textDecoration: "underline" }}>
+            support@nestofficeservices.com
+          </a>{" "}
+          or{" "}
+          <a href="tel:+919326654908" style={{ textDecoration: "underline" }}>
+            +91 93266 54908
+          </a>
+          .
+        </p>
+      </noscript>
     </form>
   );
 }

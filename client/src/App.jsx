@@ -179,11 +179,15 @@ const websiteSchema = {
   ]
 };
 
-export default function App() {
+export default function App({ initialPath }) {
   const [route, setRoute] = useState(() =>
-    typeof window !== "undefined"
-      ? parseRoute(window.location.pathname)
-      : { view: "home", slug: null }
+    parseRoute(
+      initialPath !== undefined
+        ? initialPath
+        : typeof window !== "undefined"
+        ? window.location.pathname
+        : "/"
+    )
   );
 
   useEffect(() => {

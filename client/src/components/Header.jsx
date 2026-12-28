@@ -4,11 +4,11 @@ import { BLOGS_LISTING_PATH, navigateTo } from "./blogs/blogUtils.js";
 import "./Header.css";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "About Us", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Testimonials", href: "#testimonials" },
+  { label: "Home", href: "/#home" },
+  { label: "About Us", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "How It Works", href: "/#how-it-works" },
+  { label: "Testimonials", href: "/#testimonials" },
   { label: "Blogs", href: BLOGS_LISTING_PATH },
 ];
 
@@ -54,6 +54,28 @@ export default function Header() {
     e.preventDefault();
     setMenuOpen(false);
 
+    if (href.startsWith("/#")) {
+      const hash = href.slice(1);
+      if (window.location.pathname !== "/") {
+        navigateTo(href === "/#home" ? "/" : href);
+        return;
+      }
+
+      const target = document.querySelector(hash);
+      if (target) {
+        const headerH =
+          document.querySelector(".header")?.offsetHeight || 80;
+        const top =
+          target.getBoundingClientRect().top +
+          window.scrollY -
+          headerH;
+        window.scrollTo({ top, behavior: "smooth" });
+      } else if (hash === "#home") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
     if (href.startsWith("/")) {
       navigateTo(href);
       return;
@@ -95,9 +117,9 @@ export default function Header() {
         <div className="morph-nav__pill">
           {/* Brand Logo */}
           <a
-            href="#home"
+            href="/#home"
             className="morph-nav__logo"
-            onClick={(e) => handleNavClick(e, "#home")}
+            onClick={(e) => handleNavClick(e, "/#home")}
             aria-label="NestOffice — Home"
           >
             <img
@@ -135,10 +157,10 @@ export default function Header() {
           {/* Right Action Button */}
           <div className="morph-nav__actions">
             <a
-              href="#contact"
+              href="/#contact"
               className="morph-nav__cta"
               onClick={(e) =>
-                handleNavClick(e, "#contact")
+                handleNavClick(e, "/#contact")
               }
             >
               <span className="morph-nav__cta-inner">
@@ -199,10 +221,10 @@ export default function Header() {
 
             <li className="morph-nav__mobile-cta-wrap">
               <a
-                href="#contact"
+                href="/#contact"
                 className="morph-nav__cta morph-nav__mobile-cta"
                 onClick={(e) =>
-                  handleNavClick(e, "#contact")
+                  handleNavClick(e, "/#contact")
                 }
               >
                 <span className="morph-nav__cta-inner">

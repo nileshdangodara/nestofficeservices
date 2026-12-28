@@ -84,10 +84,50 @@
 
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+  <!-- Progressive enhancement: ensure interactive accordions & step cards stay readable without JavaScript -->
+  <noscript>
+    <style>
+      .faq-answer {
+        grid-template-rows: 1fr !important;
+        opacity: 1 !important;
+      }
+      .hiw-step-card__desc-wrap {
+        grid-template-rows: 1fr !important;
+        opacity: 1 !important;
+        margin-top: 10px !important;
+      }
+      @media (max-width: 980px) {
+        .morph-nav__hamburger {
+          display: none !important;
+        }
+        .morph-nav__mobile-drawer {
+          display: block !important;
+        }
+        .morph-nav__mobile-drawer[hidden] {
+          display: block !important;
+        }
+        .morph-nav__mobile-list {
+          flex-direction: row !important;
+          flex-wrap: wrap !important;
+          justify-content: center !important;
+          gap: 4px 14px !important;
+        }
+        .morph-nav__mobile-link {
+          border-bottom: none !important;
+          padding: 6px 4px !important;
+          font-size: 13px !important;
+        }
+        .morph-nav__mobile-cta-wrap {
+          margin-top: 8px !important;
+        }
+      }
+    </style>
+  </noscript>
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root"><!--app-html--></div>
 
   <script type="module" src="/src/main.jsx"></script>
 </body>

@@ -6,7 +6,30 @@ import { BLOGS_LISTING_PATH, navigateTo } from "./blogs/blogUtils.js";
 const CURRENT_YEAR = new Date().getFullYear();
 
 const scrollTo = (href) => (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+    return;
+  }
   e.preventDefault();
+
+  if (href.startsWith("/#")) {
+    const hash = href.slice(1);
+    if (window.location.pathname !== "/") {
+      navigateTo(href === "/#home" ? "/" : href);
+      return;
+    }
+
+    const target = document.querySelector(hash);
+    if (target) {
+      const h = document.querySelector(".header")?.offsetHeight || 72;
+      window.scrollTo({
+        top: target.getBoundingClientRect().top + window.scrollY - h,
+        behavior: "smooth",
+      });
+    } else if (hash === "#home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    return;
+  }
 
   if (href.startsWith("/")) {
     navigateTo(href);
@@ -42,9 +65,9 @@ export default function Footer() {
             {/* Column 1: Brand, Description & Action Icons */}
             <div className="footer-card__brand">
               <a
-                href="#home"
+                href="/#home"
                 className="footer-card__logo"
-                onClick={scrollTo("#home")}
+                onClick={scrollTo("/#home")}
                 aria-label="NestOffice — Home"
               >
                 <img
@@ -113,9 +136,9 @@ export default function Footer() {
 
                 {/* Submit Enquiry */}
                 <a
-                  href="#contact"
+                  href="/#contact"
                   className="footer-card__social-btn"
-                  onClick={scrollTo("#contact")}
+                  onClick={scrollTo("/#contact")}
                   aria-label="Go to enquiry form"
                   title="Submit Enquiry"
                 >
@@ -193,11 +216,11 @@ export default function Footer() {
               <h3 className="footer-card__heading">Navigation</h3>
               <ul className="footer-card__list">
                 {[
-                  ["Home", "#home"],
-                  ["About Us", "#about"],
-                  ["Services", "#services"],
-                  ["How It Works", "#how-it-works"],
-                  ["Testimonials", "#testimonials"],
+                  ["Home", "/#home"],
+                  ["About Us", "/#about"],
+                  ["Services", "/#services"],
+                  ["How It Works", "/#how-it-works"],
+                  ["Testimonials", "/#testimonials"],
                   ["Blogs", BLOGS_LISTING_PATH],
                 ].map(([label, href]) => (
                   <li key={href}>
@@ -220,9 +243,9 @@ export default function Footer() {
                 {SERVICES.map((svc) => (
                   <li key={svc.id}>
                     <a
-                      href="#services"
+                      href="/#services"
                       className="footer-card__link"
-                      onClick={scrollTo("#services")}
+                      onClick={scrollTo("/#services")}
                     >
                       {svc.name}
                     </a>
@@ -262,9 +285,9 @@ export default function Footer() {
 
                 <li>
                   <a
-                    href="#contact"
+                    href="/#contact"
                     className="footer-card__link footer-card__link--accent"
-                    onClick={scrollTo("#contact")}
+                    onClick={scrollTo("/#contact")}
                   >
                     Request a Quotation →
                   </a>

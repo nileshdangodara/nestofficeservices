@@ -357,6 +357,29 @@ export default function ContactForm() {
           >
             {status === "loading" ? "Submitting Enquiry..." : "Submit Enquiry"}
           </button>
+
+          <noscript>
+            <p className="form-helper" style={{ marginTop: "12px" }}>
+              JavaScript is disabled in your browser. Please contact us directly via{" "}
+              <a href="mailto:support@nestofficeservices.com" style={{ textDecoration: "underline" }}>
+                support@nestofficeservices.com
+              </a>
+              , call{" "}
+              <a href="tel:+919326654908" style={{ textDecoration: "underline" }}>
+                +91 93266 54908
+              </a>
+              , or{" "}
+              <a
+                href="https://wa.me/919326654908?text=Hello%20NestOffice%20Services%2C%20I%20would%20like%20to%20inquire%20about%20your%20services."
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ textDecoration: "underline" }}
+              >
+                chat on WhatsApp
+              </a>
+              .
+            </p>
+          </noscript>
         </form>
       </div>
     </section>

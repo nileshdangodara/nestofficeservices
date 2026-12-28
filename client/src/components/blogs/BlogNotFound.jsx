@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { ArrowLeft, FileQuestion, Home } from "lucide-react";
 import {
   BLOGS_LISTING_PATH,
-  SITE_URL,
+  getBlogNotFoundSEO,
   navigateTo,
   setJsonLd,
   updatePageSEO,
@@ -11,15 +11,7 @@ import "./BlogNotFound.css";
 
 export default function BlogNotFound({ slug }) {
   useEffect(() => {
-    updatePageSEO({
-      title: "Article Not Found | NestOffice Services",
-      description:
-        "The requested blog article could not be found. Browse all office setup and maintenance guides from NestOffice Services.",
-      canonical: `${SITE_URL}${BLOGS_LISTING_PATH}`,
-      ogType: "website",
-      robots: "noindex, follow",
-    });
-
+    updatePageSEO(getBlogNotFoundSEO());
     setJsonLd("blog-page-schema", null);
   }, [slug]);
 

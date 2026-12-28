@@ -4,7 +4,8 @@ import { BLOGS, BLOG_CATEGORIES } from "./BlogData.js";
 import BlogCard from "./BlogCard.jsx";
 import {
   BLOGS_LISTING_PATH,
-  SITE_URL,
+  getBlogListingJsonLd,
+  getBlogListingSEO,
   navigateTo,
   setJsonLd,
   updatePageSEO,
@@ -21,54 +22,8 @@ export default function BlogListing() {
 
   useEffect(() => {
     const firstImg = BLOGS[0]?.featuredImage;
-    const ogImage = firstImg
-      ? firstImg.startsWith("http")
-        ? firstImg
-        : `${SITE_URL}${firstImg}`
-      : `${SITE_URL}/logo.png`;
-
-    updatePageSEO({
-      title: "Our Blogs | NestOffice Services",
-      description:
-        "Explore office setup and maintenance articles from NestOffice Services for businesses in Andheri and Mumbai.",
-      canonical: `${SITE_URL}${BLOGS_LISTING_PATH}`,
-      ogType: "website",
-      ogImage,
-      robots: "index, follow",
-    });
-
-    setJsonLd("blog-page-schema", {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "CollectionPage",
-          "@id": `${SITE_URL}${BLOGS_LISTING_PATH}#webpage`,
-          url: `${SITE_URL}${BLOGS_LISTING_PATH}`,
-          name: "Our Blogs | NestOffice Services",
-          description:
-            "Explore office setup and maintenance articles from NestOffice Services for businesses in Andheri and Mumbai.",
-          isPartOf: { "@id": `${SITE_URL}/#website` },
-          inLanguage: "en-IN",
-        },
-        {
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: `${SITE_URL}/`,
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Blogs",
-              item: `${SITE_URL}${BLOGS_LISTING_PATH}`,
-            },
-          ],
-        },
-      ],
-    });
+    updatePageSEO(getBlogListingSEO(firstImg));
+    setJsonLd("blog-page-schema", getBlogListingJsonLd());
 
     return () => {
       setJsonLd("blog-page-schema", null);

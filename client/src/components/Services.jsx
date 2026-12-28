@@ -485,7 +485,7 @@ export default function Services() {
             </div>
 
             <a
-              href="#contact"
+              href="/#contact"
               className="services-header-link"
               onClick={(e) => {
                 e.preventDefault();
