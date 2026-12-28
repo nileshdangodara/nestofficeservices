@@ -28,6 +28,21 @@ import "./BlogDetails.css";
 
 const SITE_HOSTNAME = new URL(SITE_URL).hostname.replace(/^www\./, "").toLowerCase();
 
+const NOFOLLOW_EXTERNAL_URLS = new Set([
+  "https://cpcb.nic.in/",
+  "https://beeindia.gov.in/",
+]);
+
+function isNofollowExternalUrl(url) {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url);
+    return NOFOLLOW_EXTERNAL_URLS.has(parsed.href);
+  } catch {
+    return NOFOLLOW_EXTERNAL_URLS.has(url);
+  }
+}
+
 function getInternalPath(url) {
   if (!url) return null;
   if (url.startsWith("/")) return url;
@@ -77,6 +92,7 @@ function renderInlineText(text) {
     const url = match[3];
     const internalPath = getInternalPath(url);
     const isInternal = internalPath !== null;
+    const isNofollow = !isInternal && isNofollowExternalUrl(url);
 
     parts.push(
       <a
@@ -97,7 +113,9 @@ function renderInlineText(text) {
         {...(!isInternal
           ? {
               target: "_blank",
-              rel: "nofollow noopener noreferrer",
+              rel: isNofollow
+                ? "nofollow noopener noreferrer"
+                : "noopener noreferrer",
             }
           : {})}
       >

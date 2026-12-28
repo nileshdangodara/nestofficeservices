@@ -99,7 +99,7 @@ export const BLOGS = [
       },
       {
         type: "paragraph",
-        text: "CPCB IV+ is the emission standard for new DG sets up to 800 kW in India, in force since July 2023. These sets cost roughly 20 to 35% more than older models, but industry estimates put them at 8 to 12% better on fuel. Ask the supplier for the model’s type approval certificate, and check current norms on the [[Central Pollution Control Board website]]. Sets above 100 kVA also need Electrical Inspector approval.",
+        text: "CPCB IV+ is the emission standard for new DG sets up to 800 kW in India, in force since July 2023. These sets cost roughly 20 to 35% more than older models, but industry estimates put them at 8 to 12% better on fuel. Ask the supplier for the model’s type approval certificate, and check current norms on the [Central Pollution Control Board website](https://cpcb.nic.in/). Sets above 100 kVA also need Electrical Inspector approval.",
       },
       {
         type: "heading",
@@ -239,7 +239,7 @@ export const BLOGS = [
       },
       {
         type: "paragraph",
-        text: "An experienced [office setup company in Andheri](https://www.nestofficeservices.com/) like Nest Office Services plans backup alongside layout, furniture and IT points, so the UPS matches your seat count from day one. For existing spaces, our office renovation services cover rewiring and backup upgrades. Larger offices should also check the [[Bureau of Energy Efficiency]] ECBC rules, which apply above 100 kW connected load.",
+        text: "An experienced [office setup company in Andheri](https://www.nestofficeservices.com/) like Nest Office Services plans backup alongside layout, furniture and IT points, so the UPS matches your seat count from day one. For existing spaces, our office renovation services cover rewiring and backup upgrades. Larger offices should also check the [Bureau of Energy Efficiency](https://beeindia.gov.in/) ECBC rules, which apply above 100 kW connected load.",
       },
       {
         type: "heading",
