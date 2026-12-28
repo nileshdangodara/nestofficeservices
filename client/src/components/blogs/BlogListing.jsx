@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { ArrowRight, ChevronRight, Home } from "lucide-react";
-import { BLOGS, BLOG_CATEGORIES } from "./BlogData.js";
+import { BLOGS } from "./BlogData.js";
 import BlogCard from "./BlogCard.jsx";
 import {
   BLOGS_LISTING_PATH,
@@ -13,12 +13,13 @@ import {
 import "./BlogListing.css";
 
 export default function BlogListing() {
-  const [selectedCategory, setSelectedCategory] = useState("All");
-
-  const filteredBlogs = useMemo(() => {
-    if (selectedCategory === "All") return BLOGS;
-    return BLOGS.filter((blog) => blog.category === selectedCategory);
-  }, [selectedCategory]);
+  const sortedBlogs = useMemo(
+    () =>
+      [...BLOGS].sort((a, b) =>
+        String(b.date || "").localeCompare(String(a.date || ""))
+      ),
+    []
+  );
 
   useEffect(() => {
     const firstImg = BLOGS[0]?.featuredImage;
@@ -57,26 +58,6 @@ export default function BlogListing() {
           <div className="blog-listing__header">
             <h1 className="type-display blog-listing__title">Our Blogs</h1>
           </div>
-
-          {/* Category Filter Chips (shown only when multiple categories exist) */}
-          {BLOG_CATEGORIES.length > 2 && (
-            <div className="blog-listing__filters" role="group" aria-label="Filter blogs by category">
-              {BLOG_CATEGORIES.map((category) => {
-                const isActive = selectedCategory === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    className={`chip blog-listing__chip ${isActive ? "chip--active" : ""}`}
-                    aria-pressed={isActive}
-                    onClick={() => setSelectedCategory(category)}
-                  >
-                    {category}
-                  </button>
-                );
-              })}
-            </div>
-          )}
         </div>
       </section>
 
@@ -85,28 +66,20 @@ export default function BlogListing() {
         <div className="container">
           <div className="blog-listing__count-row">
             <p className="type-caption blog-listing__count">
-              Showing {filteredBlogs.length}{" "}
-              {filteredBlogs.length === 1 ? "article" : "articles"}
-              {selectedCategory !== "All" ? ` in ${selectedCategory}` : ""}
+              Showing {sortedBlogs.length}{" "}
+              {sortedBlogs.length === 1 ? "article" : "articles"}
             </p>
           </div>
 
-          {filteredBlogs.length > 0 ? (
+          {sortedBlogs.length > 0 ? (
             <div className="blog-listing__grid">
-              {filteredBlogs.map((blog) => (
+              {sortedBlogs.map((blog) => (
                 <BlogCard key={blog.id} blog={blog} headingLevel="h2" />
               ))}
             </div>
           ) : (
             <div className="blog-listing__empty">
-              <p className="type-body">No articles found in this category yet.</p>
-              <button
-                type="button"
-                className="btn btn--secondary"
-                onClick={() => setSelectedCategory("All")}
-              >
-                Show All Articles
-              </button>
+              <p className="type-body">No articles published yet.</p>
             </div>
           )}
 

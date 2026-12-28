@@ -74,7 +74,7 @@ a.blog-detail__crumb:hover {
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid var(--border-hairline, #e4e4e7);
-  background-color: var(--bg-muted, #f4f4f5);
+  background-color: var(--bg-primary, #ffffff);
   margin-bottom: 24px;
   box-shadow: 0 8px 28px -10px rgba(15, 23, 42, 0.08);
 }
@@ -82,7 +82,7 @@ a.blog-detail__crumb:hover {
 .blog-detail__hero-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -306,6 +306,12 @@ a.blog-detail__crumb:hover {
 
 .blog-detail__inline-link:hover {
   color: var(--accent-blue-hover, #d14318);
+}
+
+.blog-detail__inline-link--static,
+.blog-detail__inline-link--static:hover {
+  color: var(--accent-blue, #e85122);
+  cursor: text;
 }
 
 .blog-detail__list {

@@ -135,7 +135,7 @@ export function getBlogDetailJsonLd(blog) {
 
   const graph = [
     {
-      "@type": "Article",
+      "@type": "BlogPosting",
       "@id": `${canonicalUrl}#article`,
       mainEntityOfPage: {
         "@type": "WebPage",

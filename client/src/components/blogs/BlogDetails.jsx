@@ -26,10 +26,27 @@ import {
 import "./BlogDetails.css";
 
 
-function renderInlineText(text) {
-  if (!text || !text.includes("](")) return text;
+const SITE_HOSTNAME = new URL(SITE_URL).hostname.replace(/^www\./, "").toLowerCase();
 
-  const pattern = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+function getInternalPath(url) {
+  if (!url) return null;
+  if (url.startsWith("/")) return url;
+  try {
+    const parsed = new URL(url);
+    const hostname = parsed.hostname.replace(/^www\./, "").toLowerCase();
+    if (hostname === SITE_HOSTNAME || hostname.endsWith(`.${SITE_HOSTNAME}`)) {
+      return `${parsed.pathname || "/"}${parsed.search || ""}${parsed.hash || ""}`;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function renderInlineText(text) {
+  if (!text || (!text.includes("](") && !text.includes("[["))) return text;
+
+  const pattern = /\[\[([^\]]+)\]\]|\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/g;
   const parts = [];
   let lastIndex = 0;
   let match;
@@ -43,27 +60,46 @@ function renderInlineText(text) {
       );
     }
 
-    const label = match[1];
-    const url = match[2];
-    const isInternalHome = url === `${SITE_URL}/` || url === SITE_URL;
+    if (match[1] !== undefined) {
+      parts.push(
+        <span
+          key={`static-${match.index}`}
+          className="blog-detail__inline-link blog-detail__inline-link--static"
+        >
+          {match[1]}
+        </span>
+      );
+      lastIndex = pattern.lastIndex;
+      continue;
+    }
+
+    const label = match[2];
+    const url = match[3];
+    const internalPath = getInternalPath(url);
+    const isInternal = internalPath !== null;
 
     parts.push(
       <a
         key={`lnk-${match.index}`}
-        href={isInternalHome ? "/" : url}
+        href={isInternal ? internalPath : url}
         className="blog-detail__inline-link"
         onClick={
-          isInternalHome
+          isInternal
             ? (e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
                   return;
                 }
                 e.preventDefault();
-                navigateTo("/");
+                navigateTo(internalPath);
               }
             : undefined
         }
-        {...(!isInternalHome ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        {...(!isInternal
+          ? {
+              target: "_blank",
+              rel: "nofollow noopener noreferrer",
+            }
+          : {})}
       >
         {label}
       </a>
@@ -404,7 +440,7 @@ export default function BlogDetails({ slug }) {
           {/* RIGHT COLUMN: Sticky Homepage-Style Enquiry Form */}
           <aside className="blog-detail__right" aria-label="Enquiry form">
             <div className="blog-detail__sticky-form">
-              <BlogEnquiryForm defaultService="hvac" />
+              <BlogEnquiryForm defaultService={blog.enquiryService || "hvac"} />
             </div>
           </aside>
         </div>

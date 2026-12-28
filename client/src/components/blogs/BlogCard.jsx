@@ -30,7 +30,6 @@ export default function BlogCard({ blog, headingLevel = "h3" }) {
             loading="lazy"
             decoding="async"
           />
-          <span className="blog-card__category">{blog.category}</span>
         </div>
       </a>
 

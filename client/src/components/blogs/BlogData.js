@@ -1,6 +1,368 @@
 
 export const BLOGS = [
   {
+    id: "blog-ups-vs-dg-set-andheri-offices",
+    slug: "ups-vs-dg-set-andheri-offices",
+    title: "UPS vs DG Set for Andheri Offices: Choosing the Right Power Backup",
+    category: "Electrical & Power",
+    date: "2026-12-28",
+    author: "Nest Office Services",
+    enquiryService: "electrical",
+    featuredImage: "/blogs/ups-vs-dg-set-andheri-offices.webp",
+    imageAlt: "UPS vs DG set in Andheri",
+    excerpt:
+      "Choosing between a UPS vs DG set decides whether a power cut is a non-event or a lost afternoon of unsaved work. In Andheri, where many offices in MIDC, Marol, Chakala and along Link Road share a building DG set, getting backup right matters.",
+    metaTitle: "UPS vs DG Set for Andheri Offices | Nest Office Services",
+    metaDescription:
+      "UPS or DG set for your Andheri office? Compare switchover time, runtime, cost and upkeep, then plan reliable office power backup with Nest Office Services.",
+    focusKeyword: "UPS vs DG set",
+    tags: [
+      "UPS vs DG Set",
+      "Office Power Backup",
+      "DG Set for Office",
+      "UPS for Office",
+      "Office Electrical Maintenance in Andheri",
+      "Office Fit-Out Mumbai",
+    ],
+    content: [
+      {
+        type: "heading",
+        level: 2,
+        id: "introduction",
+        text: "Introduction",
+      },
+      {
+        type: "paragraph",
+        text: "Choosing between a UPS vs DG set decides whether a power cut is a non-event or a lost afternoon of unsaved work. In Andheri, where many offices in MIDC, Marol, Chakala and along Link Road share a building DG set, getting backup right matters. In this guide, [Nest Office Services](https://www.nestofficeservices.com/) explains what each one does, how to size them, what they cost and how to maintain them.",
+      },
+      {
+        type: "paragraph",
+        text: "Quick answer: Use a UPS for instant, short backup to computers, network gear and servers, and a DG set for long outages, lights and AC. Most Andheri offices need both.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "what-is-a-ups-and-how-does-it-work-in-an-office",
+        text: "What Is a UPS and How Does It Work in an Office?",
+      },
+      {
+        type: "paragraph",
+        text: "A UPS (uninterruptible power supply) is a battery unit that switches on the moment the grid fails. Your computers, Wi-Fi and servers keep running without a restart.",
+      },
+      {
+        type: "paragraph",
+        text: "It is a bridge, not a long-term source: in most offices, batteries last 10 to 30 minutes, which is enough to save work, shut down safely or wait for a generator.",
+      },
+      {
+        type: "table",
+        headers: ["UPS type", "Switchover time", "Relative cost", "Best for"],
+        rows: [
+          [
+            "Offline (standby)",
+            "5–12 milliseconds",
+            "Lowest",
+            "Single desktops, reception PCs",
+          ],
+          [
+            "Line-interactive",
+            "2–4 milliseconds",
+            "About 1.5x",
+            "Regular workstations",
+          ],
+          [
+            "Online (double conversion)",
+            "Zero",
+            "About 2–3x",
+            "Servers, network racks, edit suites, CCTV",
+          ],
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "what-is-a-dg-set-and-when-does-an-office-need-one",
+        text: "What Is a DG Set and When Does an Office Need One?",
+      },
+      {
+        type: "paragraph",
+        text: "A DG (diesel generator) set produces electricity from diesel. It suits long outages and heavy loads like air conditioning, but it takes 10 to 60 seconds to start and take over.",
+      },
+      {
+        type: "paragraph",
+        text: "A DG set is worth it if your office runs night shifts, has a server room or editing suite, hosts client events, or gets too little backup from the building’s shared generator.",
+      },
+      {
+        type: "heading",
+        level: 3,
+        id: "what-is-cpcb-iv-plus-and-why-does-it-matter",
+        text: "What Is CPCB IV+ and Why Does It Matter?",
+      },
+      {
+        type: "paragraph",
+        text: "CPCB IV+ is the emission standard for new DG sets up to 800 kW in India, in force since July 2023. These sets cost roughly 20 to 35% more than older models, but industry estimates put them at 8 to 12% better on fuel. Ask the supplier for the model’s type approval certificate, and check current norms on the [[Central Pollution Control Board website]]. Sets above 100 kVA also need Electrical Inspector approval.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "ups-vs-dg-set-what-is-the-real-difference",
+        text: "UPS vs DG Set: What Is the Real Difference?",
+      },
+      {
+        type: "paragraph",
+        text: "A UPS is instant and clean but short-lived. A DG set is slower to start but runs for hours, which is why most offices use both.",
+      },
+      {
+        type: "table",
+        headers: ["Factor", "UPS", "DG set"],
+        rows: [
+          ["Switchover time", "0–10 milliseconds", "10–60 seconds"],
+          ["Backup duration", "10–30 minutes", "Hours, as long as fuel lasts"],
+          ["Power quality", "Filters spikes and dips", "Raw power"],
+          ["Noise and fumes", "Silent, no emissions", "Noisy, produces exhaust"],
+          [
+            "Maintenance",
+            "Battery checks; VRLA batteries replaced every 3–4 years",
+            "Engine, oil, filters, fuel and load tests",
+          ],
+          [
+            "Best for",
+            "Computers, servers, network, CCTV",
+            "Lights, AC, pantry, whole floor",
+          ],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "The two work as a team. When power fails, the UPS carries critical systems for the first few seconds; the DG set starts, and the load shifts to it. The UPS then recharges for the next cut.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "which-office-equipment-should-run-on-ups-and-which-on-dg",
+        text: "Which Office Equipment Should Run on UPS and Which on DG?",
+      },
+      {
+        type: "paragraph",
+        text: "Only critical IT belongs on the UPS. Everything else can wait a few seconds for the DG set, and this split can cut UPS investment by 30 to 40%.",
+      },
+      {
+        type: "table",
+        headers: ["Tier", "Equipment", "Backup source"],
+        rows: [
+          [
+            "Critical",
+            "Servers, switches, firewalls, Wi-Fi, CCTV recorders",
+            "Online UPS + DG",
+          ],
+          [
+            "Essential",
+            "Workstation sockets, meeting room screens",
+            "Line-interactive UPS + DG",
+          ],
+          [
+            "Comfort",
+            "Lighting, AC, pantry, printers, copiers",
+            "DG only",
+          ],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "From our site work, two rules save the most trouble: keep printers and pantry appliances off the UPS, and use colour-coded UPS sockets so staff know where to plug in.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "how-much-power-backup-does-an-andheri-office-need",
+        text: "How Much Power Backup Does an Andheri Office Need?",
+      },
+      {
+        type: "paragraph",
+        text: "Size the UPS on your critical load and the DG set on the load that actually runs at the same time.",
+      },
+      {
+        type: "list",
+        style: "unordered",
+        items: [
+          "UPS: take 25 to 40% of your workstation load as critical and add 25% headroom. For 100 workstations at 200 W each, that is roughly a 7 to 11 kVA UPS, plus a separate unit for the server room.",
+          "DG set: a common rule of thumb is 1.25 times your running load. A 50-seat office with AC and a small server room usually needs about 60 to 75 kVA.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Before buying a generator, ask your building management how many kVA of shared DG backup your unit gets and which circuits it covers. Many Andheri East towers in MIDC, Marol and Chakala allot each tenant a fixed share.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "how-much-do-ups-and-dg-backup-cost",
+        text: "How Much Do UPS and DG Backup Cost?",
+      },
+      {
+        type: "paragraph",
+        text: "Indicative 2026 market prices in India, before GST and installation:",
+      },
+      {
+        type: "table",
+        headers: ["Equipment", "Capacity", "Indicative cost"],
+        rows: [
+          ["UPS", "3 kVA", "₹35,000–60,000"],
+          ["UPS", "10 kVA", "₹1.1–1.7 lakh"],
+          ["UPS", "20 kVA", "₹2.5–4 lakh"],
+          ["DG set (CPCB IV+)", "15 kVA", "₹3.5–5 lakh"],
+          ["DG set (CPCB IV+)", "62.5 kVA", "₹8–12 lakh"],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Also budget for diesel, a DG maintenance contract of ₹25,000 to ₹75,000 a year, and UPS battery replacement.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "does-an-andheri-office-really-need-its-own-dg-set",
+        text: "Does an Andheri Office Really Need Its Own DG Set?",
+      },
+      {
+        type: "paragraph",
+        text: "Not always. Mumbai’s grid sees only one or two outages a month by industry estimates, so a UPS plus the building’s shared DG backup covers many standard-hours offices. Plan your own set if you run 24x7, host servers or work in an older building prone to long monsoon cuts.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "why-plan-power-backup-during-office-setup",
+        text: "Why Plan Power Backup During Office Setup?",
+      },
+      {
+        type: "paragraph",
+        text: "Retrofitting backup after move-in can cost 30 to 50% more than planning it during fit-out. Early planning allows separate distribution boards for lighting, UPS and AC, neat cable routes and spare circuits for future seats.",
+      },
+      {
+        type: "paragraph",
+        text: "An experienced [office setup company in Andheri](https://www.nestofficeservices.com/) like Nest Office Services plans backup alongside layout, furniture and IT points, so the UPS matches your seat count from day one. For existing spaces, our office renovation services cover rewiring and backup upgrades. Larger offices should also check the [[Bureau of Energy Efficiency]] ECBC rules, which apply above 100 kW connected load.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "how-do-you-keep-ups-and-dg-backup-reliable",
+        text: "How Do You Keep UPS and DG Backup Reliable?",
+      },
+      {
+        type: "paragraph",
+        text: "Most backup failures come from dead batteries, stale diesel or a DG set that has not run under load for months. A simple schedule prevents them:",
+      },
+      {
+        type: "list",
+        style: "unordered",
+        items: [
+          "Monthly: UPS battery health check, DG test run on load, fuel and AdBlue check",
+          "Every six months: DG oil and filter service, full changeover test",
+          "Yearly: earthing, wiring and RCCB inspection",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Planned office electrical maintenance services in Andheri keep this calendar on track, so you do not discover a failed battery in the middle of a monsoon outage.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "conclusion",
+        text: "Conclusion",
+      },
+      {
+        type: "paragraph",
+        text: "Match each machine to its job: a UPS protects your IT for the critical first minutes, and a DG set keeps the office running through long cuts. Through our office interior fit-out services, Nest Office Services handles this end to end.",
+      },
+      {
+        type: "heading",
+        level: 3,
+        id: "faqs",
+        text: "FAQs",
+      },
+      {
+        type: "heading",
+        level: 4,
+        id: "faq-which-is-better-ups-or-dg-set",
+        text: "1. Which is better for an office, a UPS or DG set?",
+      },
+      {
+        type: "paragraph",
+        text: "A UPS is better for instant protection of computers and servers, while a DG set is better for long outages and heavy loads like AC. Most offices get the best results by using both together.",
+      },
+      {
+        type: "heading",
+        level: 4,
+        id: "faq-how-long-does-ups-backup-last",
+        text: "2. How long does a UPS backup last in an office?",
+      },
+      {
+        type: "paragraph",
+        text: "Office UPS backup usually lasts 10 to 30 minutes, depending on the battery bank and load. That is enough to bridge the gap until a DG set starts or to save work and shut down safely.",
+      },
+      {
+        type: "heading",
+        level: 4,
+        id: "faq-what-size-dg-set-50-seat-office",
+        text: "3. What size DG set does a 50-seat office need?",
+      },
+      {
+        type: "paragraph",
+        text: "A 50-seat office with AC and a small server room usually needs a DG set of around 60 to 75 kVA. The exact size depends on your AC system, building allocation and growth plans.",
+      },
+      {
+        type: "heading",
+        level: 4,
+        id: "faq-how-to-choose-office-setup-company-power-backup",
+        text: "4. How do I choose an office setup company in Andheri for power backup work?",
+      },
+      {
+        type: "paragraph",
+        text: "Pick an office setup company in Andheri that plans electrical load, UPS and DG backup along with layout and furniture. Ask for past fit-out work, licensed electrical partners and a clear handover file.",
+      },
+      {
+        type: "heading",
+        level: 4,
+        id: "faq-what-do-office-electrical-maintenance-services-include",
+        text: "5. What do office electrical maintenance services in Andheri include?",
+      },
+      {
+        type: "paragraph",
+        text: "Office electrical maintenance services in Andheri usually cover UPS battery tests, DG load runs, panel checks, earthing tests and RCCB testing. Monthly checks plus a six-monthly full test keep backup reliable.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Which is better for an office, a UPS or DG set?",
+        answer:
+          "A UPS is better for instant protection of computers and servers, while a DG set is better for long outages and heavy loads like AC. Most offices get the best results by using both together.",
+      },
+      {
+        question: "How long does a UPS backup last in an office?",
+        answer:
+          "Office UPS backup usually lasts 10 to 30 minutes, depending on the battery bank and load. That is enough to bridge the gap until a DG set starts or to save work and shut down safely.",
+      },
+      {
+        question: "What size DG set does a 50-seat office need?",
+        answer:
+          "A 50-seat office with AC and a small server room usually needs a DG set of around 60 to 75 kVA. The exact size depends on your AC system, building allocation and growth plans.",
+      },
+      {
+        question:
+          "How do I choose an office setup company in Andheri for power backup work?",
+        answer:
+          "Pick an office setup company in Andheri that plans electrical load, UPS and DG backup along with layout and furniture. Ask for past fit-out work, licensed electrical partners and a clear handover file.",
+      },
+      {
+        question:
+          "What do office electrical maintenance services in Andheri include?",
+        answer:
+          "Office electrical maintenance services in Andheri usually cover UPS battery tests, DG load runs, panel checks, earthing tests and RCCB testing. Monthly checks plus a six-monthly full test keep backup reliable.",
+      },
+    ],
+    relatedBlogs: ["office-ac-servicing-andheri"],
+  },
+  {
     id: "blog-office-ac-servicing-andheri",
     slug: "office-ac-servicing-andheri",
     title:
@@ -8,6 +370,7 @@ export const BLOGS = [
     category: "HVAC Maintenance",
     date: "2026-12-19",
     author: "Nest Office Services",
+    enquiryService: "hvac",
     featuredImage: "/blogs/office-ac-servicing-andheri.webp",
     imageAlt: "office AC servicing in Andheri",
     excerpt:
@@ -537,7 +900,7 @@ export const BLOGS = [
           "Yes. Nest Office Services provides scheduled AC servicing, AMC plans and breakdown support for offices across Andheri, along with electrical maintenance and general office upkeep, so one team looks after your whole workspace.",
       },
     ],
-    relatedBlogs: [],
+    relatedBlogs: ["ups-vs-dg-set-andheri-offices"],
   },
 ];
 
