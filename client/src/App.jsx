@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
@@ -220,12 +220,32 @@ export default function App({ initialPath }) {
     };
   }, []);
 
+  const lastTrackedPathRef = useRef(null);
+
   useEffect(() => {
     if (route.view === "home") {
       updatePageSEO(DEFAULT_SEO);
       setJsonLd("blog-page-schema", null);
     }
   }, [route.view]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.gtag !== "function") {
+      return;
+    }
+
+    const currentPath = window.location.pathname;
+    if (lastTrackedPathRef.current === currentPath) {
+      return;
+    }
+    lastTrackedPathRef.current = currentPath;
+
+    window.gtag("event", "page_view", {
+      page_path: currentPath,
+      page_location: window.location.href,
+      page_title: document.title,
+    });
+  }, [route.view, route.slug]);
 
   return (
     <>

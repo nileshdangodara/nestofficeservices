@@ -29,23 +29,6 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Google Tag Manager
-  useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-
-    window.dataLayer.push({
-      "gtm.start": new Date().getTime(),
-      event: "gtm.js",
-    });
-
-    const script = document.createElement("script");
-    script.async = true;
-    script.src =
-      "https://www.googletagmanager.com/gtm.js?id=GTM-THMDHRPF";
-
-    document.head.appendChild(script);
-  }, []);
-
   // Navigation Click Handler (supports both homepage sections and blog routes)
   const handleNavClick = (e, href) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
